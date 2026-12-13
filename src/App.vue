@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Menu, Calendar, List, UserFilled, Shop, Goods, Printer } from '@element-plus/icons-vue'
+import { Menu, Calendar, List, UserFilled, Shop, Goods, Printer, Box } from '@element-plus/icons-vue'
 import { logout } from './api/auth'
 
 const route = useRoute()
@@ -54,6 +54,7 @@ function doLogout() {
         <el-menu-item index="/receiving-orders"><el-icon><List /></el-icon><span>来货管理</span></el-menu-item>
         <el-menu-item index="/expiry-records"><el-icon><Calendar /></el-icon><span>有效期管理</span></el-menu-item>
         <el-menu-item index="/price-labels"><el-icon><Printer /></el-icon><span>价签打印</span></el-menu-item>
+        <el-sub-menu index="/inventory"><template #title><el-icon><Box /></el-icon><span>库存管理</span></template><el-menu-item index="/inventory">库存列表</el-menu-item><el-menu-item index="/inventory/import">库存导入</el-menu-item></el-sub-menu>
         <el-menu-item v-if="role === 'ADMIN'" index="/suppliers"><el-icon><Shop /></el-icon><span>供应商管理</span></el-menu-item>
         <el-menu-item v-if="role === 'ADMIN'" index="/supplier-products"><el-icon><Goods /></el-icon><span>供应商商品</span></el-menu-item>
         <el-menu-item v-if="role === 'ADMIN'" index="/products"><el-icon><Goods /></el-icon><span>商品管理</span></el-menu-item>

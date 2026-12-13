@@ -19,6 +19,9 @@ import MobileCheckItems from './views/mobile/MobileCheckItems.vue'
 import MobileExpiry from './views/mobile/MobileExpiry.vue'
 import MobileExpiryDetail from './views/mobile/MobileExpiryDetail.vue'
 import MobileExpirySearch from './views/mobile/MobileExpirySearch.vue'
+import MobileInventory from './views/mobile/MobileInventory.vue'
+import InventoryList from './views/inventory/InventoryList.vue'
+import InventoryImport from './views/inventory/InventoryImport.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -40,11 +43,14 @@ const router = createRouter({
     { path: '/products', component: ProductList, meta: { layout: 'desktop', platform: 'pc', requiresAuth: true } },
     { path: '/products/category-management', component: ProductCategoryManagement, meta: { layout: 'desktop', platform: 'pc', requiresAuth: true } },
     { path: '/price-labels', component: PriceLabelPrint, meta: { layout: 'desktop', platform: 'pc', requiresAuth: true } },
+    { path: '/inventory', component: InventoryList, meta: { layout: 'desktop', platform: 'pc', requiresAuth: true } },
+    { path: '/inventory/import', component: InventoryImport, meta: { layout: 'desktop', platform: 'pc', requiresAuth: true } },
     { path: '/m/check', component: MobileCheckOrders, meta: { layout: 'mobile', platform: 'mobile', requiresAuth: true } },
     { path: '/m/check/:id', component: MobileCheckItems, props: true, meta: { layout: 'mobile', platform: 'mobile', requiresAuth: true } },
     { path: '/m/expiry', component: MobileExpiry, meta: { layout: 'mobile', platform: 'mobile', requiresAuth: true } },
     { path: '/m/expiry/search', component: MobileExpirySearch, meta: { layout: 'mobile', platform: 'mobile', requiresAuth: true } },
-    { path: '/m/expiry/:id', component: MobileExpiryDetail, props: true, meta: { layout: 'mobile', platform: 'mobile', requiresAuth: true } }
+    { path: '/m/expiry/:id', component: MobileExpiryDetail, props: true, meta: { layout: 'mobile', platform: 'mobile', requiresAuth: true } },
+    { path: '/m/inventory', component: MobileInventory, meta: { layout: 'mobile', platform: 'mobile', requiresAuth: true } }
   ]
 })
 

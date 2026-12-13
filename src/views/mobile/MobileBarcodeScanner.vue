@@ -36,7 +36,11 @@ function openGallery() {
   manualMode.value = false
   galleryInput.value?.click()
 }
-defineExpose({ open, openGallery, cameraInputId })
+function openManual() {
+  error.value = ''
+  manualMode.value = true
+}
+defineExpose({ open, openGallery, openManual, cameraInputId })
 
 function rotateCanvas(src: HTMLCanvasElement, deg: number): HTMLCanvasElement {
   const out = document.createElement('canvas')

@@ -63,7 +63,17 @@ async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
 
   if (!response.ok) {
     const text = await response.text()
-    throw new Error(text || `HTTP ${response.status}`)
+
+    let message = `HTTP ${response.status}`
+
+    try {
+      const result = JSON.parse(text)
+      message = result.message || message
+    } catch {
+      message = text || message
+    }
+
+    throw new Error(message)
   }
 
   if (response.status === 204) return undefined as T
